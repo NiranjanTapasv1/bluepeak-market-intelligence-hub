@@ -33,7 +33,7 @@ export interface MarketOverview {
 export interface Recommendation {
   decision: 'enter' | 'avoid';
   reasoning: string;
-  confidence: 'high' | 'medium' | 'low';
+  confidence: 'high' | 'medium' | 'low' | number;
 }
 
 export type ReportSectionLayout = 'stats' | 'cards' | 'bullets' | 'rich_text';
@@ -55,6 +55,12 @@ export interface ReportSection {
   items: ReportSectionItem[];
 }
 
+export interface ReportMetadata {
+  num_sources_analyzed: number;
+  search_queries_used: string[];
+  timestamp: string;
+}
+
 export interface ResearchReport {
   id: string;
   job_id: string;
@@ -66,4 +72,8 @@ export interface ResearchReport {
   created_at: string;
   persona?: 'executive' | 'analyst' | 'student' | 'founder' | string;
   sections?: ReportSection[];
+  raw_report_markdown?: string;
+  sources?: string[];
+  metadata?: ReportMetadata;
+  confidence_score?: number;
 }

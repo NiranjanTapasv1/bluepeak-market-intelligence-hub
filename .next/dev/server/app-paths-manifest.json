@@ -1,0 +1,6 @@
+{
+  "/api/research-history/route": "app/api/research-history/route.js",
+  "/history/page": "app/history/page.js",
+  "/page": "app/page.js",
+  "/research/[id]/page": "app/research/[id]/page.js"
+}
